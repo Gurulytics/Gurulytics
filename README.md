@@ -1,72 +1,88 @@
-<!-- Profile README -->
+<!-- GitHub profile README for Gurulytics -->
 
-<h1 align="center">Hi there 👋, I'm R Gurunath</h1>
-<h3 align="center">Business Intelligence Analyst • Data Storyteller • Power Platform Enthusiast</h3>
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Power%20BI-Data%20Visualization-ffb703?style=for-the-badge&logo=powerbi&logoColor=white"/>
-  <img src="https://img.shields.io/badge/SQL%20Server-Data%20Modeling-118ab2?style=for-the-badge&logo=microsoftsqlserver&logoColor=white"/>
-  <img src="https://img.shields.io/badge/DAX-Analytics-06d6a0?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Power%20Apps-Automation-ef476f?style=for-the-badge&logo=powerapps&logoColor=white"/>
-</p>
+# Hi, I'm R. Gurunath 👋
 
----
+### Data & Analytics Professional
 
-### 🚀 About Me
-- 💡 BI Analyst in **the Global Reporting and Analytics team at Avnet**  
-- 🛠️ Expert in **Power BI, SSRS, SQL Server, Advanced Excel, Power Apps, Power Automate, SSIS, Python**  
-- 🔎 Passionate about **building self-service query agents, robust data models, and interactive dashboards**  
-- 🎯 On a mission to **turn raw data into actionable insights** (with a touch of “Data Brat” energy)
+**Business Intelligence · Data Analytics · Data Engineering · Data Science · AI**
+
+I build data-driven solutions that turn complex information into actionable business insights. My professional foundation is in Business Intelligence and analytics, with a growing focus on modern data engineering, data science and AI.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rgurunath/)
+[![GitHub](https://img.shields.io/badge/GitHub-Gurulytics-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Gurulytics)
+
+</div>
 
 ---
 
-### 🛠️ Tech & Tools
+## 👨‍💻 About Me
 
-| Area                | Tools / Skills |
-|---------------------|----------------|
-| **Data Modeling**   | SQL Server, SSMS, Power Query |
-| **Visualization**   | Power BI, SSRS |
-| **Automation**      | Power Automate, Power Apps, SSIS |
-| **Collaboration**   | SharePoint, GitHub |
-| **Analytics**       | DAX, Advanced Excel, Python, SQL |
+- Business Intelligence Analyst at **element14 (AVNET)**, contributing to enterprise reporting, analytics and data solutions.
+- Experienced in developing Power BI reports, creating DAX measures, writing SQL and improving reporting workflows.
+- Pursuing an **M.Tech in Data Science and Engineering at BITS Pilani**.
+- Interested in scalable data platforms, analytics engineering, machine learning and Generative AI.
+- I enjoy connecting technical implementation with meaningful business outcomes.
+
+## 🧰 Technology Stack
+
+| Area | Technologies |
+|---|---|
+| **BI & Visualization** | Power BI, DAX, Power Query, SSRS |
+| **Databases & SQL** | SQL Server, T-SQL, data modelling |
+| **Data Integration** | SSIS, ETL/ELT concepts, data pipelines |
+| **Programming & Analysis** | Python, Pandas, NumPy |
+| **Automation & Low-code** | Power Automate, Power Apps |
+| **Developing knowledge** | Microsoft Fabric, PySpark, cloud data engineering, Machine Learning, Generative AI, LLMs and RAG |
+
+*Developing knowledge indicates current learning interests, not claims of production-level experience.*
+
+## 🚀 Portfolio Projects
+
+I am building a collection of practical, well-documented projects using public or synthetic datasets. Each project will include its problem statement, approach, implementation, results and lessons learned.
+
+| Project | Focus | Status |
+|---|---|---|
+| SQL Business Analytics | SQL querying, business metrics and analytical insights | Planned |
+| Power BI Workforce Analytics | Data modelling, DAX and people analytics | Planned |
+| Python Data Analysis | Data cleaning, exploratory analysis and visualization | Planned |
+| End-to-End Data Engineering | ETL/ELT and layered data architecture | Planned |
+| Customer Segmentation | Statistics and machine learning | Planned |
+| RAG Analytics Assistant | Retrieval-augmented generation for analytics | Planned |
+
+> Project links will be added as implementations are completed and documented.
+
+## 🎓 Learning & Development
+
+**M.Tech — Data Science and Engineering**  
+BITS Pilani · Work Integrated Learning Programme
+
+Current learning interests:
+- Mathematics, statistics and programming foundations
+- Modern database systems and AI-ready data
+- Data engineering and analytics engineering
+- Machine learning and Generative AI
+
+## 📌 How I Approach Projects
+
+1. Start with a clearly defined business or analytical problem.
+2. Understand, validate and prepare the data.
+3. Build a reproducible and maintainable solution.
+4. Validate results and communicate meaningful insights.
+5. Document decisions, limitations and next steps.
+
+## 🤝 Connect
+
+I'm interested in connecting with professionals working across Business Intelligence, Data Engineering, Analytics, Data Science and AI.
+
+- **LinkedIn:** [linkedin.com/in/rgurunath](https://www.linkedin.com/in/rgurunath/)
+- **GitHub:** [github.com/Gurulytics](https://github.com/Gurulytics)
 
 ---
 
-### 📂 Featured Projects
+<div align="center">
 
-| Project | Description | Tech Stack |
-|---------|-------------|------------|
-| [**Tariff-Impacted Products Dashboard**](#) | Interactive Power BI dashboard to track tariff-impacted products over time | Power BI, SQL Server |
-| [**Quarterly Customer Count Fix**](#) | DAX measures for unique quarterly counts in enterprise QBR dashboard | Power BI (DAX) |
-| [**Self-Service Query AI Agent**](#) | Power Apps + Copilot app enabling non-SQL users to query data warehouse | Power Apps, Power BI, SQL Server |
+*Turning data into insights. Building skills for what comes next.*
 
-> _More projects coming soon — watch this space!_
-
----
-
-### 🌱 Currently Learning
-- 🧠 Advanced DAX performance patterns  
-- ⚙️ End-to-end pipeline automation with Power Platform  
-- 🎨 Creative data storytelling techniques  
-
----
-
-### 📫 Connect With Me
-<p>
-  <a href="https://www.linkedin.com/in/rgurunath/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin" />
-  </a>
-  <a href="mailto:rgurunath2811@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Say%20Hi!-red?style=flat&logo=gmail" />
-  </a>
-</p>
-
----
-
-### ✨ Fun Fact
-> 💥 *“Breaking rules. Building insights.”* — proud to be a **Data Brat**.
-
----
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR-USERNAME&show_icons=true&theme=radical)
-
+</div>
