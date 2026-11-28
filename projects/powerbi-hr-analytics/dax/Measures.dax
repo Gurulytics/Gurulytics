@@ -1,0 +1,50 @@
+// Starter measures for the supplied HR Analytics model.
+// Assumes the employee table is named 'HR_Analytics'.
+// Validate names and source definitions in your PBIX before use.
+
+Employee Count =
+DISTINCTCOUNT ( 'HR_Analytics'[EmpID] )
+
+Attrition Count =
+CALCULATE (
+    [Employee Count],
+    'HR_Analytics'[Attrition] = "Yes"
+)
+
+Attrition Rate % =
+DIVIDE ( [Attrition Count], [Employee Count] )
+
+Average Age =
+AVERAGE ( 'HR_Analytics'[Age] )
+
+Average Monthly Income =
+AVERAGE ( 'HR_Analytics'[MonthlyIncome] )
+
+Average Years at Company =
+AVERAGE ( 'HR_Analytics'[YearsAtCompany] )
+
+Average Total Working Years =
+AVERAGE ( 'HR_Analytics'[TotalWorkingYears] )
+
+Average Years in Current Role =
+AVERAGE ( 'HR_Analytics'[YearsInCurrentRole] )
+
+Overtime Employee Count =
+CALCULATE (
+    [Employee Count],
+    'HR_Analytics'[OverTime] = "Yes"
+)
+
+Overtime Attrition Count =
+CALCULATE (
+    [Attrition Count],
+    'HR_Analytics'[OverTime] = "Yes"
+)
+
+Overtime Attrition Rate % =
+DIVIDE ( [Overtime Attrition Count], [Overtime Employee Count] )
+
+// Use this measure in a visual with Department, JobRole, AgeGroup,
+// SalarySlab or EducationField on the axis.
+Attrition Rate by Segment % =
+[Attrition Rate %]
