@@ -1,0 +1,57 @@
+// Starter measures for the supplied Superstore model.
+// Assumes the fact table is named 'SuperStore_Sales_Dataset'.
+// Validate names and relationships in your PBIX before use.
+
+Total Sales =
+SUM ( 'SuperStore_Sales_Dataset'[Sales] )
+
+Total Profit =
+SUM ( 'SuperStore_Sales_Dataset'[Profit] )
+
+Total Quantity =
+SUM ( 'SuperStore_Sales_Dataset'[Quantity] )
+
+Total Orders =
+DISTINCTCOUNT ( 'SuperStore_Sales_Dataset'[Order ID] )
+
+Total Customers =
+DISTINCTCOUNT ( 'SuperStore_Sales_Dataset'[Customer ID] )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Sales] )
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders] )
+
+Orders per Customer =
+DIVIDE ( [Total Orders], [Total Customers] )
+
+// Requires an active relationship from DimDate[Date] to the fact Order Date.
+Sales Previous Year =
+CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'DimDate'[Date] ) )
+
+Sales YoY Change =
+[Total Sales] - [Sales Previous Year]
+
+Sales YoY % =
+DIVIDE ( [Sales YoY Change], [Sales Previous Year] )
+
+Profit Previous Year =
+CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( 'DimDate'[Date] ) )
+
+Profit YoY Change =
+[Total Profit] - [Profit Previous Year]
+
+Profit YoY % =
+DIVIDE ( [Profit YoY Change], [Profit Previous Year] )
+
+// Returns is treated as a row-level flag where 1 indicates a returned order line.
+// Confirm the source definition before using this as a business return rate.
+Returned Order Lines =
+CALCULATE (
+    COUNTROWS ( 'SuperStore_Sales_Dataset' ),
+    'SuperStore_Sales_Dataset'[Returns] = 1
+)
+
+Return Line Rate % =
+DIVIDE ( [Returned Order Lines], COUNTROWS ( 'SuperStore_Sales_Dataset' ) )
