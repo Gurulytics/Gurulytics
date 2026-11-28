@@ -40,18 +40,16 @@ I build data-driven solutions that turn complex information into actionable busi
 
 ## 🚀 Portfolio Projects
 
-I am building a collection of practical, well-documented projects using public or synthetic datasets. Each project will include its problem statement, approach, implementation, results and lessons learned.
+Practical projects using public or synthetic datasets. Each project documents the problem, approach, implementation, results and lessons learned.
 
 | Project | Focus | Status |
 |---|---|---|
-| SQL Business Analytics | SQL querying, business metrics and analytical insights | Planned |
+| [SQL Business Analytics](projects/sql-business-analytics/) | SQL Server, relational modelling, business KPIs, CTEs and window functions | **Available** |
 | Power BI Workforce Analytics | Data modelling, DAX and people analytics | Planned |
 | Python Data Analysis | Data cleaning, exploratory analysis and visualization | Planned |
 | End-to-End Data Engineering | ETL/ELT and layered data architecture | Planned |
 | Customer Segmentation | Statistics and machine learning | Planned |
 | RAG Analytics Assistant | Retrieval-augmented generation for analytics | Planned |
-
-> Project links will be added as implementations are completed and documented.
 
 ## 🎓 Learning & Development
 
