@@ -1,0 +1,173 @@
+/*
+Power BI Workforce Analytics — starter measures
+Table names assumed:
+  Employees
+  DimDate (disconnected reporting date table)
+
+Termination convention:
+TerminationDate is the first inactive date.
+An employee is active on AsOfDate when HireDate <= AsOfDate
+and TerminationDate is blank or TerminationDate > AsOfDate.
+*/
+
+As Of Date =
+MAX ( DimDate[Date] )
+
+HC - Active As Of Date =
+VAR AsOfDate = [As Of Date]
+RETURN
+    IF (
+        ISBLANK ( AsOfDate ),
+        BLANK (),
+        CALCULATE (
+            DISTINCTCOUNT ( Employees[EmployeeID] ),
+            REMOVEFILTERS ( DimDate ),
+            FILTER (
+                ALL ( Employees[HireDate], Employees[TerminationDate] ),
+                Employees[HireDate] <= AsOfDate
+                    && (
+                        ISBLANK ( Employees[TerminationDate] )
+                            || Employees[TerminationDate] > AsOfDate
+                    )
+            )
+        )
+    )
+
+HC - Closing =
+VAR PeriodEndDate = MAX ( DimDate[Date] )
+RETURN
+    CALCULATE (
+        [HC - Active As Of Date],
+        REMOVEFILTERS ( DimDate ),
+        DimDate[Date] = PeriodEndDate
+    )
+
+HC - Opening =
+VAR PeriodStartDate = MIN ( DimDate[Date] )
+VAR OpeningDate = PeriodStartDate - 1
+RETURN
+    CALCULATE (
+        [HC - Active As Of Date],
+        REMOVEFILTERS ( DimDate ),
+        DimDate[Date] = OpeningDate
+    )
+
+Joiners =
+VAR PeriodStartDate = MIN ( DimDate[Date] )
+VAR PeriodEndDate = MAX ( DimDate[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Employees[EmployeeID] ),
+        REMOVEFILTERS ( DimDate ),
+        FILTER (
+            ALL ( Employees[HireDate] ),
+            Employees[HireDate] >= PeriodStartDate
+                && Employees[HireDate] <= PeriodEndDate
+        )
+    )
+
+Exits =
+VAR PeriodStartDate = MIN ( DimDate[Date] )
+VAR PeriodEndDate = MAX ( DimDate[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( Employees[EmployeeID] ),
+        REMOVEFILTERS ( DimDate ),
+        FILTER (
+            ALL ( Employees[TerminationDate] ),
+            NOT ISBLANK ( Employees[TerminationDate] )
+                && Employees[TerminationDate] >= PeriodStartDate
+                && Employees[TerminationDate] <= PeriodEndDate
+        )
+    )
+
+Net Movement =
+[Joiners] - [Exits]
+
+HC - Reconciliation Difference =
+[HC - Opening] + [Net Movement] - [HC - Closing]
+
+HC - Average =
+DIVIDE ( [HC - Opening] + [HC - Closing], 2 )
+
+Attrition % =
+DIVIDE ( [Exits], [HC - Average] )
+
+Joiner Rate % =
+DIVIDE ( [Joiners], [HC - Average] )
+
+Employees by Department =
+[HC - Active As Of Date]
+
+Employees by Country =
+[HC - Active As Of Date]
+
+Tenure Years - As Of Date =
+VAR AsOfDate = [As Of Date]
+RETURN
+    IF (
+        ISBLANK ( AsOfDate ),
+        BLANK (),
+        AVERAGEX (
+            FILTER (
+                ALL ( Employees ),
+                Employees[HireDate] <= AsOfDate
+                    && (
+                        ISBLANK ( Employees[TerminationDate] )
+                            || Employees[TerminationDate] > AsOfDate
+                    )
+            ),
+            DIVIDE ( DATEDIFF ( Employees[HireDate], AsOfDate, DAY ), 365.25 )
+        )
+    )
+
+HC - Tenure Band =
+VAR AsOfDate = [As Of Date]
+VAR SelectedBand = SELECTEDVALUE ( 'Tenure Bands'[Band] )
+RETURN
+    IF (
+        ISBLANK ( AsOfDate ),
+        BLANK (),
+        CALCULATE (
+            DISTINCTCOUNT ( Employees[EmployeeID] ),
+            FILTER (
+                ALL ( Employees[HireDate], Employees[TerminationDate] ),
+                Employees[HireDate] <= AsOfDate
+                    && (
+                        ISBLANK ( Employees[TerminationDate] )
+                            || Employees[TerminationDate] > AsOfDate
+                    )
+                    && SWITCH (
+                        SelectedBand,
+                        "< 1 year", DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 < 1,
+                        "1–2 years", DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 >= 1
+                            && DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 < 2,
+                        "2–5 years", DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 >= 2
+                            && DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 < 5,
+                        "5–10 years", DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 >= 5
+                            && DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 < 10,
+                        "10+ years", DATEDIFF ( Employees[HireDate], AsOfDate, DAY ) / 365.25 >= 10,
+                        TRUE ()
+                    )
+            )
+        )
+    )
+
+/*
+Create this calculated table for the disconnected tenure-band axis:
+
+Tenure Bands =
+DATATABLE (
+    "Band", STRING,
+    "Sort", INTEGER,
+    {
+        { "< 1 year", 1 },
+        { "1–2 years", 2 },
+        { "2–5 years", 3 },
+        { "5–10 years", 4 },
+        { "10+ years", 5 }
+    }
+)
+
+Sort Tenure Bands[Band] by Tenure Bands[Sort].
+*/
