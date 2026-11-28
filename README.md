@@ -45,7 +45,7 @@ Practical projects using public or synthetic datasets. Each project documents th
 | Project | Focus | Status |
 |---|---|---|
 | [SQL Business Analytics](projects/sql-business-analytics/) | SQL Server, relational modelling, business KPIs, CTEs and window functions | **Available** |
-| Power BI Workforce Analytics | Data modelling, DAX and people analytics | Planned |
+| [Power BI Workforce Analytics](projects/powerbi-workforce-analytics/) | Historical headcount, DAX, workforce composition and attrition | **In progress** |
 | Python Data Analysis | Data cleaning, exploratory analysis and visualization | Planned |
 | End-to-End Data Engineering | ETL/ELT and layered data architecture | Planned |
 | Customer Segmentation | Statistics and machine learning | Planned |
