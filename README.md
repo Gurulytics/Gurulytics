@@ -40,12 +40,13 @@ I build data-driven solutions that turn complex information into actionable busi
 
 ## 🚀 Portfolio Projects
 
-Practical projects using public or synthetic datasets. Each project documents the problem, approach, implementation, results and lessons learned.
+Practical projects built from sample datasets and existing Power BI work. Each case study documents the business problem, dashboard, analytical findings, implementation and improvement opportunities.
 
 | Project | Focus | Status |
 |---|---|---|
 | [SQL Business Analytics](projects/sql-business-analytics/) | SQL Server, relational modelling, business KPIs, CTEs and window functions | **Available** |
-| [Power BI Workforce Analytics](projects/powerbi-workforce-analytics/) | Historical headcount, DAX, workforce composition and attrition | **In progress** |
+| [Superstore Sales & Profitability Analytics](projects/powerbi-superstore-sales-analytics/) | Sales, profit, product performance, customer segments and DAX | **Available** |
+| [HR Analytics & Employee Attrition](projects/powerbi-hr-analytics/) | Workforce KPIs, attrition patterns, DAX and report QA | **Available** |
 | Python Data Analysis | Data cleaning, exploratory analysis and visualization | Planned |
 | End-to-End Data Engineering | ETL/ELT and layered data architecture | Planned |
 | Customer Segmentation | Statistics and machine learning | Planned |
